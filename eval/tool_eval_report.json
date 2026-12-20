@@ -1,0 +1,493 @@
+{
+  "meta": {
+    "note": "意图/主观为人工标注对照，非规则自证；toolpath 用规划路径 dry-run，不依赖网络",
+    "live": false
+  },
+  "metrics": {
+    "golden_set_size": 21,
+    "intent_accuracy": 0.9524,
+    "subjective_accuracy": 0.8571,
+    "entity_accuracy": 1.0,
+    "toolpath_coverage": 1.0,
+    "intent_distribution_got": {
+      "tool_structured": 7,
+      "mixed": 6,
+      "tool_event": 8
+    }
+  },
+  "details": [
+    {
+      "id": "gt-01",
+      "category": "主观-市值",
+      "question": "请问公司对于自詹立雄离婚诉讼以来市值大幅缩水怎么看？提振市场价值投资的信心举措是",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "300231",
+      "got_code": "300231",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_stock_quote"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-02",
+      "category": "事件-子公司业务",
+      "question": "公司今年新设的北京银信长远智算科技子公司，请问目前是否已经实质运营？有无落地订单",
+      "exp_intent": "mixed",
+      "got_intent": "mixed",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300231",
+      "got_code": "300231",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-03",
+      "category": "事件-合作收入",
+      "question": "请问公司是否为华为云提供相关运维、配套服务？有无相关业务落地和业务收入？",
+      "exp_intent": "mixed",
+      "got_intent": "mixed",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300231",
+      "got_code": "300231",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-04",
+      "category": "结构化-股东户数",
+      "question": "请问公司截止2026年11月30日的股东户数是多少？谢谢",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "002514",
+      "got_code": "002514",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_shareholder_count"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-05",
+      "category": "主观-撤销ST",
+      "question": "董秘您好：公司2026年要撤销*ST，需同时满足扣除后营收≥3亿、净资产转正、标",
+      "exp_intent": "mixed",
+      "got_intent": "mixed",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "002514",
+      "got_code": "002514",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-06",
+      "category": "结构化-股东户数",
+      "question": "请问董秘，截止至26年9月23日，最新股东人数多少？谢谢！",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "002514",
+      "got_code": "002514",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_shareholder_count"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-07",
+      "category": "主观-业务进展",
+      "question": "贵公司机器人业务怎么样了？",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "300007",
+      "got_code": "300007",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-08",
+      "category": "主观-传感器营收",
+      "question": "公司与上海蚂蚁灵波科技有限公司是否存在联合研发的合作关系，蚂蚁灵波是否为公司的客",
+      "exp_intent": "mixed",
+      "got_intent": "mixed",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": false,
+      "subj_ok": false,
+      "exp_code": "300007",
+      "got_code": "300007",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-09",
+      "category": "事件-供货放量",
+      "question": "电子皮肤现在供货情况如何，何时可以放量",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300007",
+      "got_code": "300007",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-10",
+      "category": "主观-是否涉足",
+      "question": "公司在数字加密货币领域是否有涉足",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": false,
+      "subj_ok": false,
+      "exp_code": "300007",
+      "got_code": "300007",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-11",
+      "category": "事件-定增进展",
+      "question": "董秘您好，咨询本次2025年度向特定对象发行股票相关问题：\n1、股东大会发行决议",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "000509",
+      "got_code": "000509",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-12",
+      "category": "事件-诉讼进展",
+      "question": "你好董秘 公司与南充荣耀的双向诉讼（荣耀诉公司1.28亿元索赔案、公司反诉南充荣",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "000509",
+      "got_code": "000509",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-13",
+      "category": "主观-股价情绪",
+      "question": "目前市场行情遇冷，贵公司股价大幅走低，此时完成定增对公司来讲成本大幅下降，也有利",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "000509",
+      "got_code": "000509",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_stock_quote"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-14",
+      "category": "主观-定增有戏否",
+      "question": "已经到年底了，贵公司去年12月31日发布的定增预案进行到哪一步了？还有戏没有？",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "000509",
+      "got_code": "000509",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-15",
+      "category": "主观-爆雷风险",
+      "question": "中标越多亏损越多，就公司目前的盈利水平和持续增长的财务费用来看，投资人未来几年也",
+      "exp_intent": "mixed",
+      "got_intent": "mixed",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "300021",
+      "got_code": "300021",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-16",
+      "category": "事件-业务模式",
+      "question": "董秘您好，近年来极端气候频发，水资源供给压力上升。想向公司请教：\n（1）公司“三",
+      "exp_intent": "tool_event",
+      "got_intent": "mixed",
+      "intent_ok": false,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300021",
+      "got_code": "300021",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "get_shareholder_count",
+        "get_financial_indicators",
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-17",
+      "category": "事件-定向减资",
+      "question": "请就淮安院定向减资江苏高智，核实并答复：本次定向减资金额及减资后江苏高智注册资本",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300021",
+      "got_code": "300021",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-18",
+      "category": "结构化-股东户数",
+      "question": "截止1130股东人数谢谢",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300042",
+      "got_code": "300042",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_shareholder_count"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-19",
+      "category": "主观-股价业绩",
+      "question": "股价跌半年了，四季度业绩怎么样？",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": true,
+      "subj_ok": true,
+      "exp_code": "300042",
+      "got_code": "300042",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_financial_indicators",
+        "get_stock_quote"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-20",
+      "category": "结构化-股东户数",
+      "question": "请问公司截止2026年11月30日的股东户数是多少？谢谢",
+      "exp_intent": "tool_structured",
+      "got_intent": "tool_structured",
+      "intent_ok": true,
+      "exp_subj": false,
+      "got_subj": false,
+      "subj_ok": true,
+      "exp_code": "300042",
+      "got_code": "300042",
+      "entity_ok": true,
+      "exp_tools": [
+        "get_shareholder_count"
+      ],
+      "planned": [
+        "get_stock_quote",
+        "get_shareholder_count",
+        "get_financial_indicators"
+      ],
+      "toolpath_ok": true
+    },
+    {
+      "id": "gt-21",
+      "category": "主观-存储价格量产",
+      "question": "公司个人消费类存储现在价格是否看来是下跌？市场是否出现供大于求的状态？还有贵公司",
+      "exp_intent": "tool_event",
+      "got_intent": "tool_event",
+      "intent_ok": true,
+      "exp_subj": true,
+      "got_subj": false,
+      "subj_ok": false,
+      "exp_code": "300042",
+      "got_code": "300042",
+      "entity_ok": true,
+      "exp_tools": [
+        "search_announcements"
+      ],
+      "planned": [
+        "search_announcements"
+      ],
+      "toolpath_ok": true
+    }
+  ]
+}

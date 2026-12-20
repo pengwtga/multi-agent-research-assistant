@@ -1,0 +1,225 @@
+{
+  "queries": [
+    {
+      "query": "运达科技回购注销限制性股票",
+      "without_rerank": [
+        {
+          "rank": 1,
+          "score": 0.745,
+          "title": "关于回购注销部分限制性股票的减资公告",
+          "doc_id": "fin-000000"
+        },
+        {
+          "rank": 2,
+          "score": 0.719,
+          "title": "关于回购注销部分限制性股票的减资公告",
+          "doc_id": "fin-000000"
+        },
+        {
+          "rank": 3,
+          "score": 0.652,
+          "title": "关于第二期限制性股票激励计划",
+          "doc_id": "fin-000210"
+        }
+      ],
+      "with_rerank": [
+        {
+          "rank": 1,
+          "score": 1.0,
+          "title": "关于回购注销部分限制性股票的减资公告",
+          "doc_id": "fin-000000"
+        },
+        {
+          "rank": 2,
+          "score": 1.0,
+          "title": "关于回购注销部分限制性股票的减资公告",
+          "doc_id": "fin-000000"
+        },
+        {
+          "rank": 3,
+          "score": 0.997,
+          "title": "关于第二期限制性股票激励计划",
+          "doc_id": "fin-000210"
+        }
+      ],
+      "top1_changed": false
+    },
+    {
+      "query": "员工持股计划停牌",
+      "without_rerank": [
+        {
+          "rank": 1,
+          "score": 0.66,
+          "title": "关于上市公司实施员工持股计划",
+          "doc_id": "fin-000124"
+        },
+        {
+          "rank": 2,
+          "score": 0.657,
+          "title": "关于上市公司实施员工持股计划",
+          "doc_id": "fin-000124"
+        },
+        {
+          "rank": 3,
+          "score": 0.644,
+          "title": "关于上市公司实施员工持股计划",
+          "doc_id": "fin-000124"
+        }
+      ],
+      "with_rerank": [
+        {
+          "rank": 1,
+          "score": 0.999,
+          "title": "关于筹划员工持股计划",
+          "doc_id": "fin-000001"
+        },
+        {
+          "rank": 2,
+          "score": 0.972,
+          "title": "关于筹划员工持股计划",
+          "doc_id": "fin-000001"
+        },
+        {
+          "rank": 3,
+          "score": 0.917,
+          "title": "关于筹划重组停牌期满申请继续停牌公告",
+          "doc_id": "fin-000187"
+        }
+      ],
+      "top1_changed": true
+    },
+    {
+      "query": "募集资金监管协议",
+      "without_rerank": [
+        {
+          "rank": 1,
+          "score": 0.629,
+          "title": "关于 2015年度募集资金存放与使用情况的专项报",
+          "doc_id": "fin-000060"
+        },
+        {
+          "rank": 2,
+          "score": 0.624,
+          "title": "关于子公司多氟多（焦作）新能源科技有限公司使用部",
+          "doc_id": "fin-000220"
+        },
+        {
+          "rank": 3,
+          "score": 0.607,
+          "title": "关于签订募集资金四方监管协议的公告",
+          "doc_id": "fin-000222"
+        }
+      ],
+      "with_rerank": [
+        {
+          "rank": 1,
+          "score": 0.999,
+          "title": "关于签署募集资金三方监管协议的公告",
+          "doc_id": "fin-000189"
+        },
+        {
+          "rank": 2,
+          "score": 0.998,
+          "title": "关于募集资金年度存放与使用情况的专项报告",
+          "doc_id": "fin-000265"
+        },
+        {
+          "rank": 3,
+          "score": 0.998,
+          "title": "关于签订募集资金四方监管协议的公告",
+          "doc_id": "fin-000222"
+        }
+      ],
+      "top1_changed": true
+    },
+    {
+      "query": "公司财务总监辞任",
+      "without_rerank": [
+        {
+          "rank": 1,
+          "score": 0.583,
+          "title": "关于选举公司第十届董事会董事长的议案",
+          "doc_id": "fin-000275"
+        },
+        {
+          "rank": 2,
+          "score": 0.575,
+          "title": "关于选举公司第十届董事会董事长的议案",
+          "doc_id": "fin-000275"
+        },
+        {
+          "rank": 3,
+          "score": 0.558,
+          "title": "上市公司公告",
+          "doc_id": "fin-000028"
+        }
+      ],
+      "with_rerank": [
+        {
+          "rank": 1,
+          "score": 0.988,
+          "title": "关于选举公司第十届董事会董事长的议案",
+          "doc_id": "fin-000275"
+        },
+        {
+          "rank": 2,
+          "score": 0.981,
+          "title": "关于选举公司第十届董事会董事长的议案",
+          "doc_id": "fin-000275"
+        },
+        {
+          "rank": 3,
+          "score": 0.958,
+          "title": "关于选举公司董事长的议案",
+          "doc_id": "fin-000118"
+        }
+      ],
+      "top1_changed": false
+    },
+    {
+      "query": "监事会换届",
+      "without_rerank": [
+        {
+          "rank": 1,
+          "score": 0.542,
+          "title": "关于监事会换届选举的提示性公告",
+          "doc_id": "fin-000002"
+        },
+        {
+          "rank": 2,
+          "score": 0.52,
+          "title": "关于增加公司注册资本的议案",
+          "doc_id": "fin-000295"
+        },
+        {
+          "rank": 3,
+          "score": 0.508,
+          "title": "关于监事辞职及补选职工代表监事的公告",
+          "doc_id": "fin-000282"
+        }
+      ],
+      "with_rerank": [
+        {
+          "rank": 1,
+          "score": 0.997,
+          "title": "关于监事会换届选举的提示性公告",
+          "doc_id": "fin-000002"
+        },
+        {
+          "rank": 2,
+          "score": 0.993,
+          "title": "关于监事会换届选举的提示性公告",
+          "doc_id": "fin-000002"
+        },
+        {
+          "rank": 3,
+          "score": 0.981,
+          "title": "关于召开2014年年度股东大会的提示性公告",
+          "doc_id": "fin-000269"
+        }
+      ],
+      "top1_changed": false
+    }
+  ],
+  "top1_changed": 2
+}

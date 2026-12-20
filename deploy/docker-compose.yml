@@ -1,0 +1,40 @@
+# 一键起 pgvector + 应用（面试演示用）
+# 用法：cd deploy && docker compose up -d
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: research-pgvector
+    environment:
+      POSTGRES_DB: research
+      POSTGRES_USER: research
+      POSTGRES_PASSWORD: research
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U research -d research"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: research-app
+    depends_on:
+      pgvector:
+        condition: service_healthy
+    environment:
+      PG_HOST: pgvector
+      PG_PORT: 5432
+      PG_DATABASE: research
+      PG_USER: research
+      PG_PASSWORD: research
+      EMBEDDING_PROVIDER: local
+    command: ["python", "-m", "src.rag_demo"]
+    # stdin_open/tty 便于交互；实际演示也可 docker compose run
+
+volumes:
+  pgdata:

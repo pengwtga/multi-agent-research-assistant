@@ -1,0 +1,522 @@
+{
+  "dataset": "FinQA (bevaya/FinQA, validation split)",
+  "role": "方法通用性证据（英文财报 text+table 数值推理），与自建中文集不混算",
+  "n": 50,
+  "judge": "llm-as-judge:deepseek-chat",
+  "generator": "llm-answer-generator:deepseek-chat",
+  "evidence_coverage_rate": 1.0,
+  "heuristic_answer_support_rate": 0.08,
+  "llm_answer_correctness": 0.679,
+  "llm_faithfulness": 1.0,
+  "llm_generated_count": 50,
+  "operator_distribution": {
+    "subtract": 23,
+    "divide": 16,
+    "add": 6,
+    "multiply": 3,
+    "table_average": 2
+  },
+  "note": "evidence_coverage_rate=gold证据行是否落入context（评数据管线，应接近1）；heuristic_answer_support_rate=答案数值是否字面出现在证据里——FinQA 多为一步运算（subtract/divide），答案不直接出现，此值低是启发式方法的能力上限，非数据集难度；llm_answer_correctness=配 JUDGE_* 后真模型基于证据推理的答案正确率（无 key 为 null）。",
+  "details": [
+    {
+      "id": "V/2008/page_17.pdf-1",
+      "question": "what is the average payment volume per transaction for american express?",
+      "gold": "127.4",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据，American Express 2007年 payments volume 为 6370亿美元（$637 billions），total transactions 为 50亿笔（5.0 billions）。\n\n平均每笔交易支付额 = 6370亿 ÷ 50亿 = 127.4美元/笔。\n\n（注：证据中 American Express 的 payments volume 为 $637 billions，交易笔数为 5.0 billions，据此计算得出。）",
+      "correctness": 1.0,
+      "program": "divide(637, const_5)"
+    },
+    {
+      "id": "C/2017/page_328.pdf-1",
+      "question": "what was the percentage cumulative total return for the five year period ended 31-dec-2017 of citi common stock?",
+      "gold": "0.935",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "Citi common stock's five-year cumulative total return for the period ended 31-Dec-2017 was **93.5%**.\n\nCalculation: (193.5 − 100.0) ÷ 100.0 = 93.5%, based on the $100 invested on 31-Dec-2012 growing to 193.5 by 31-Dec-2017.",
+      "correctness": 1.0,
+      "program": "subtract(193.5, const_100), divide(#0, const_100)"
+    },
+    {
+      "id": "DVN/2007/page_58.pdf-2",
+      "question": "what percentage of the total oil and gas mmboe comes from canada?",
+      "gold": "24.6914",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据中的产量表，加拿大为 60 mmboe，总计为 243 mmboe。\n\n60 ÷ 243 ≈ 24.7%\n\n因此，加拿大约占总油气产量（mmboe）的 **24.7%**（约 25%）。",
+      "correctness": 1.0,
+      "program": "divide(60, 243), multiply(#0, const_100)"
+    },
+    {
+      "id": "ETR/2011/page_341.pdf-3",
+      "question": "in 2010 what was the net change in net revenue in millions",
+      "gold": "19.2",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2010年净收入（net revenue）净变动为 **+18.6 million 美元**（由 2009 年的 536.7 million 增至 2010 年的 555.3 million）。\n\n算式：555.3 − 536.7 = 18.6（million）；分项为 volume/weather +18.9、other −0.3，合计 +18.6。",
+      "correctness": 0.0,
+      "program": "add(18.9, 0.3)"
+    },
+    {
+      "id": "ETR/2004/page_213.pdf-2",
+      "question": "what are the deferred fuel cost revisions as a percentage of the increase in fuel cost recovery revenues?",
+      "gold": "0.60306",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据中仅提到2022年燃料成本回收收入增加9800万美元（$98.0 million），以及净收入分析中\"deferred fuel cost revisions\"为5910万美元（$59.1 million），但后者是2003年对比2002年净收入变动的项目，并非与上述燃料成本回收收入增加相对应的递延燃料成本修订金额，两者口径不一致，无法计算百分比。",
+      "correctness": 0.0,
+      "program": "divide(59.1, 98.0)"
+    },
+    {
+      "id": "PM/2017/page_38.pdf-1",
+      "question": "what was the change in millions of operating income from 2016 to 2017?",
+      "gold": "688",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": true,
+      "predicted_answer": "Operating income increased by $688 million from 2016 to 2017 (from $10,815 million in 2016 to $11,503 million in 2017), a change of +6.4%.",
+      "correctness": 1.0,
+      "program": "subtract(11503, 10815)"
+    },
+    {
+      "id": "JPM/2008/page_85.pdf-3",
+      "question": "what was jpmorgan chase & co's common equity tier 1 ( cet1 ) ratio in 2008?",
+      "gold": "0.10935",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。提供的证据只列出了2008年12月31日的总一级资本（136,104百万美元）、总二级资本、总资本、风险加权资产等数据，并提到公司维持\"well-capitalized\"（资本充足）状态，但并未给出普通股一级资本（CET1）比率的具体数值。",
+      "correctness": 0.0,
+      "program": "divide(136104, 1244659)"
+    },
+    {
+      "id": "PNC/2013/page_207.pdf-1",
+      "question": "at the end of 2014 , the notional value of derivatives designated as hedging instruments under gaap was what percent of ",
+      "gold": "30.4432",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n理由：证据表格的列标题均标注为“december 31 2013”，未提供2014年末（end of 2014）的数据；且表头中“notional/contractamount”与“assetfairvalue”“liabilityfairvalue”的年份标注存在重复/疑似笔误，无法确认哪一列对应2014年。因此无法计算2014年末套期工具名义金额占公允价值的百分比。",
+      "correctness": 0.0,
+      "program": "divide(36197, 1189)"
+    },
+    {
+      "id": "CME/2017/page_97.pdf-5",
+      "question": "what was the increase in class a common stock issued and outstanding between years , in thousands?",
+      "gold": "995",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "Class A common stock issued and outstanding increased by 995 thousand shares (339,235 − 338,240 = 995, in thousands).",
+      "correctness": 1.0,
+      "program": "subtract(339235, 338240)"
+    },
+    {
+      "id": "PNC/2013/page_62.pdf-2",
+      "question": "in millions what was total residential mortgages balance for 2013 and 2012?",
+      "gold": "3576",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据中的“loans held for sale”表格，**total residential mortgages**（住宅抵押贷款，持有待售）为：\n\n- 2013年12月31日：**1,356百万美元**\n- 2012年12月31日：**2,220百万美元**\n\n（注：这是“持有待售”的住宅抵押贷款余额，并非全部住宅抵押贷款组合余额。）",
+      "correctness": 0.0,
+      "program": "add(1356, 2220)"
+    },
+    {
+      "id": "AAPL/2004/page_36.pdf-2",
+      "question": "what was the gross margin decline in fiscal 2004 from 2003?",
+      "gold": "0.2",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": true,
+      "predicted_answer": "Gross margin declined from 27.5% in fiscal 2003 to 27.3% in fiscal 2004, a decline of 0.2 percentage points (27.5% − 27.3% = 0.2 percentage points).",
+      "correctness": 1.0,
+      "program": "subtract(27.5, 27.3)"
+    },
+    {
+      "id": "PKG/2009/page_65.pdf-4",
+      "question": "what percentage of total purchase commitments are due after 2014?",
+      "gold": "0.56197",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据，2014年之后（thereafter）的采购承诺为 $25,048 千美元，总采购承诺为 $44,572 千美元。\n\n占比 = 25,048 ÷ 44,572 ≈ 56.2%\n\n结论：约 56.2% 的采购承诺在 2014 年之后到期。",
+      "correctness": 1.0,
+      "program": "divide(25048, 44572)"
+    },
+    {
+      "id": "LMT/2013/page_74.pdf-4",
+      "question": "what was the change in the weighted average common shares outstanding for diluted computations from 2012 to 2013 , in mi",
+      "gold": "-1.9",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2013年稀释计算加权平均普通股股数为326.5百万股，2012年为328.4百万股，变化为减少1.9百万股（326.5 − 328.4 = −1.9）。",
+      "correctness": 1.0,
+      "program": "subtract(326.5, 328.4)"
+    },
+    {
+      "id": "STT/2011/page_83.pdf-1",
+      "question": "in 2011 what was the amount of tax related to the unrealized losses reclassifications totaled $ 303 million , or $ 189 m",
+      "gold": "114",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据，2011年与重分类相关的未实现损失总额为 **3.03亿美元（$303 million）**，税后为 **1.89亿美元（$189 million）**。",
+      "correctness": 0.0,
+      "program": "subtract(303, 189)"
+    },
+    {
+      "id": "MRO/2007/page_149.pdf-2",
+      "question": "if current development costs increased in 2008 as much as in 2007 , what would the 2008 total be , in millions?",
+      "gold": "2057",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据中只有\"development costs incurred during the period\"（2007年1654、2006年1251、2005年1030，单位百万美元），但没有给出2008年的开发成本数据，因此无法计算\"若2008年开发成本增幅与2007年相同\"时的2008年总额。",
+      "correctness": 0.0,
+      "program": "subtract(1654, 1251), add(#0, 1654)"
+    },
+    {
+      "id": "AOS/2004/page_11.pdf-2",
+      "question": "what percentage of total aggregate contractual obligations is due to purchase obligationst?",
+      "gold": "0.34011",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据中的“aggregate contractual obligations”表格：\n\n- 采购义务（purchase obligations）：$177.3 million\n- 合同义务总额（total）：$521.3 million\n\n计算：177.3 ÷ 521.3 ≈ 34.0%\n\n**结论：采购义务约占合同义务总额的 34.0%。**",
+      "correctness": 1.0,
+      "program": "divide(177.3, 521.3)"
+    },
+    {
+      "id": "C/2010/page_223.pdf-3",
+      "question": "in 2010 what was the percentage change of the carrying amount of loan receivable net of the allowance",
+      "gold": "-0.52485",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**结论：2010年贷款应收款账面净额（扣除拨备后）的变动百分比为 -49.0%。**\n\n计算依据（证据中的表格，单位：百万美元）：\n- 期初余额（beginning balance）：贷款应收款账面金额 920，拨备 95 → 净额 = 920 − 95 = 825\n- 期末余额（balance at December 31, 2010）：贷款应收款账面金额 469，拨备 77 → 净额 = 469 − 77 = 392\n\n关键算式：\n- 变动额 = 392 − 825 = −433\n- 变动百分比 = −433 ÷ 825 ≈ −49.0%\n\n（注：证据正文另提到2010年12月31日\"purchased distressed loan portfolio\"账面净额为392百万美元、拨备77百万美元，与表格期末数一致。）",
+      "correctness": 0.0,
+      "program": "subtract(920, 95), subtract(469, 77), subtract(#1, #0), divide(#2, #0)"
+    },
+    {
+      "id": "MSI/2006/page_61.pdf-3",
+      "question": "what was the percent of the total long-term debt obligations that was due after 2011",
+      "gold": "0.35099",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**结论：约 35.1%**（即 1451/4134）。\n\n依据证据中的长期债务义务（long-term debt obligations）表：\n- 总额（total）：$4,134 million\n- 2011 年之后（thereafter）：$1,451 million\n\n计算：1,451 ÷ 4,134 ≈ 0.3509 = 35.1%\n\n（注：证据中\"thereafter\"指 2011 年之后的到期金额。）",
+      "correctness": 1.0,
+      "program": "divide(1451, 4134)"
+    },
+    {
+      "id": "ABMD/2006/page_75.pdf-1",
+      "question": "what is the decline from current future minimum lease payments and the following years expected obligation?\\\\n",
+      "gold": "0.19495",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据仅列出截至2006年3月31日的未来最低租赁付款额：2007年1,703千美元、2008年1,371千美元、2009年1,035千美元、2010年710千美元，合计4,819千美元；未提供\"current\"（当期）与\"following years\"（后续年度）的对应数值或任何下降幅度数据，因此无法计算降幅。",
+      "correctness": 0.0,
+      "program": "subtract(1703, 1371), divide(#0, 1703)"
+    },
+    {
+      "id": "AMAT/2013/page_18.pdf-2",
+      "question": "what is the applied 2019s net sales in 2018 , ( in billions ) ?",
+      "gold": "7.22222",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。提供的证据仅包含2012年和2013年的订单积压（backlog）数据及研发支出信息，未包含2018年或2019年的净销售额数据。",
+      "correctness": 0.0,
+      "program": "divide(18, const_100), divide(1.3, #0)"
+    },
+    {
+      "id": "DVN/2014/page_85.pdf-1",
+      "question": "what is the average amortization amount , in millions , from 2015-2019?",
+      "gold": "44.8",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2015-2019年摊销金额分别为45、45、45、45、44（百万美元）。\n\n平均摊销额 = (45 + 45 + 45 + 45 + 44) ÷ 5 = 224 ÷ 5 = 44.8（百万美元）\n\n**答案：44.8百万美元。**",
+      "correctness": 1.0,
+      "program": "multiply(45, const_4), add(#0, 44), divide(#1, const_5)"
+    },
+    {
+      "id": "SPGI/2018/page_74.pdf-1",
+      "question": "what was the ratio of the pension trust assets for 2017 to 2018",
+      "gold": "1.15663",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据中未给出\"pension trust assets\"在2017年和2018年的合计总额，仅分别列出两个养老金信托的资产：\n\n- 美国养老金信托：2018年 $1,572 million，2017年 $1,739 million\n- 英国养老金信托：2018年 $415 million，2017年 $480 million\n\n若按两者合计计算，则：\n- 2017年：1,739 + 480 = $2,219 million\n- 2018年：1,572 + 415 = $1,987 million\n- 2017/2018 比率：2,219 ÷ 1,987 ≈ 1.12\n\n但证据并未明确说明\"pension trust assets\"指这两个信托的合计，因此严格来说证据不足，无法确认该比率。",
+      "correctness": 0.0,
+      "program": "divide(480, 415)"
+    },
+    {
+      "id": "ZBH/2003/page_58.pdf-3",
+      "question": "what percent of inventory is ready for liquidation ( sale ) in 2003?",
+      "gold": "0.72825",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。证据中仅披露了2003年存货构成（finished goods $384.3 million、raw materials and work in progress $90.8 million、inventory step-up $52.6 million、inventories net $527.7 million）以及呆滞存货准备（$47.4 million），但未提供\"ready for liquidation (sale)\"（可供清算/出售）存货的金额或比例，因此无法计算该百分比。",
+      "correctness": 0.0,
+      "program": "divide(384.3, 527.7)"
+    },
+    {
+      "id": "AMT/2005/page_105.pdf-2",
+      "question": "what is the total value of net operating loss carryforwards?",
+      "gold": "4.57552e+06",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据，截至2005年12月31日，净经营亏损结转（net operating loss carryforwards）总额为：\n\n- 联邦（federal）：约 **$2.2 billion**（明细表合计 $2,157,503 thousand，即约 $2.16 billion）\n- 州（state）：约 **$2.4 billion**（明细表合计 $2,418,012 thousand，即约 $2.42 billion）\n\n证据中未给出联邦与州合并后的单一\"总额\"数字；若需合并，则为约 $4.6 billion（$2.2 billion + $2.4 billion，按证据中约数相加）。",
+      "correctness": 0.95,
+      "program": "add(2157503, 2418012)"
+    },
+    {
+      "id": "ETR/2015/page_131.pdf-1",
+      "question": "what is the percent change in annual long-term debt maturities from 2016 to 2017?",
+      "gold": "2.75566",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2016年到期额为 $204,079 thousand，2017年为 $766,451 thousand。\n\n关键算式：(766,451 − 204,079) ÷ 204,079 × 100% ≈ 275.6%\n\n结论：2016年至2017年年度长期债务到期额增长约 275.6%（约 276%）。",
+      "correctness": 1.0,
+      "program": "subtract(766451, 204079), divide(#0, 204079)"
+    },
+    {
+      "id": "PNC/2009/page_46.pdf-2",
+      "question": "share of total securities rated bbb/baa or below changed by how many percentage point between 2008 and 2009?",
+      "gold": "-1",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2009年BBB/Baa及以下占比为2%+（表中BBB/Baa为2%），2008年为3%，变化为2%−3%=−1个百分点，即下降1个百分点。",
+      "correctness": 1.0,
+      "program": "subtract(2, 3)"
+    },
+    {
+      "id": "PM/2017/page_38.pdf-3",
+      "question": "what is the percentage increase in interest expense?",
+      "gold": "0.02581",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据仅提到：interest expense, net, of $ 914 million increased by $ 23 million（净利息费用为9.14亿美元，增加了2300万美元），但未给出上一年度的利息费用数值，因此无法计算百分比增幅。",
+      "correctness": 0.0,
+      "program": "subtract(914, 23), divide(23, #0)"
+    },
+    {
+      "id": "HOLX/2015/page_98.pdf-2",
+      "question": "what is the expected growth rate in amortization expense from 2016 to 2017?",
+      "gold": "-0.03024",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "预计摊销费用从2016财年到2017财年将下降，增长率为 **-3.0%**。\n\n计算：2016财年 $377.0，2017财年 $365.6  \n(365.6 − 377.0) ÷ 377.0 = −11.4 ÷ 377.0 ≈ −3.0%",
+      "correctness": 1.0,
+      "program": "subtract(365.6, 377.0), divide(#0, 377.0)"
+    },
+    {
+      "id": "ETR/2017/page_114.pdf-2",
+      "question": "what are the payments for entergy arkansas as a percentage of payments for entergy louisiana?",
+      "gold": "0.33333",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "Entergy Arkansas 的付款为 $2 million，Entergy Louisiana 的付款为 $6 million，因此前者占后者的比例为 2 ÷ 6 = 33.3%。",
+      "correctness": 1.0,
+      "program": "divide(2, 6)"
+    },
+    {
+      "id": "UNP/2008/page_77.pdf-1",
+      "question": "as of december 31 , 2008 what was the percent of the total accounts payable and other liabilities that was accrued wages",
+      "gold": "0.14336",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "截至2008年12月31日，应计工资和休假（accrued wages and vacation）占应付账款及其他流动负债总额的百分比为：\n\n367 ÷ 2,560 ≈ 14.3%\n\n即约 **14.3%**（单位：百万美元口径下，367百万美元 / 2,560百万美元）。",
+      "correctness": 1.0,
+      "program": "divide(367, 2560)"
+    },
+    {
+      "id": "AES/2016/page_191.pdf-3",
+      "question": "for the period ending in 2016 , what was the average amount of settlements , in millions?",
+      "gold": "-11.3333",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。证据中\"settlements\"仅列示了各年度金额（2016年-13百万、2015年-19百万、2014年-2百万），并未提供\"截至2016年期间的平均结算金额\"这一指标，也未说明平均值的计算口径。",
+      "correctness": 0.0,
+      "program": "table_average(settlements, none)"
+    },
+    {
+      "id": "ETFC/2007/page_126.pdf-3",
+      "question": "what percentage of total future principal payments of corporate debt are due after 2012?",
+      "gold": "0.86847",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "证据不足，无法回答。\n\n证据中的未来本金偿付表仅列示到2012年及\"thereafter\"（此后），未单独披露2012年之后各年度的金额，也未说明\"thereafter\"是否全部为2012年之后到期。因此无法计算2012年之后到期本金占总未来本金偿付的比例。",
+      "correctness": 0.0,
+      "program": "divide(2996337, 3450152)"
+    },
+    {
+      "id": "MAS/2012/page_70.pdf-1",
+      "question": "what was the percentage change in total net goodwill between 2010 and 2011?",
+      "gold": "-0.20646",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**结论：总净商誉从2010年的 $2,383 million 降至2011年的 $1,891 million，变动为 −$492 million，即下降约 20.6%。**\n\n关键算式：\n- 变动额 = 1,891 − 2,383 = −492（百万美元）\n- 变动百分比 = −492 ÷ 2,383 ≈ −20.6%\n\n（数据来源：证据中 total 行的 net goodwill at december 31 2010 = $2,383 million，net goodwill at december 31 2011 = $1,891 million。）",
+      "correctness": 1.0,
+      "program": "subtract(1891, 2383), divide(#0, 2383)"
+    },
+    {
+      "id": "AON/2010/page_28.pdf-1",
+      "question": "from the data given , how many square feet have an expiry date in 2020?",
+      "gold": "778000",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据，2020年到期的面积有两处：\n\n- 2601 Research Forest Drive, The Woodlands, Texas：414,000 平方英尺\n- 2300 Discovery Drive, Orlando, Florida：364,000 平方英尺\n\n合计：414,000 + 364,000 = **778,000 平方英尺**。",
+      "correctness": 1.0,
+      "program": "add(414000, 364000)"
+    },
+    {
+      "id": "AES/2002/page_46.pdf-4",
+      "question": "what was the difference in dollars of the high low sale price for the common stock in the fourth quarter of 2002?",
+      "gold": "2.62",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2002年第四季度普通股最高售价为 $3.57，最低售价为 $0.95，差额为 $3.57 − $0.95 = **$2.62**。",
+      "correctness": 1.0,
+      "program": "subtract(3.57, 0.95)"
+    },
+    {
+      "id": "CB/2010/page_200.pdf-4",
+      "question": "in 2010 what was the ratio of the statutory capital and surplus to the statutory net income",
+      "gold": "4.85514",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据中的表格（2010年数据，单位：百万美元）：\n\n- 百慕大子公司：法定资本与盈余 $11,798，法定净收入 $2,430 → 比率 = 11,798 ÷ 2,430 ≈ 4.86\n- 美国子公司：法定资本与盈余 $6,266，法定净收入 $1,047 → 比率 = 6,266 ÷ 1,047 ≈ 5.98\n\n合并计算：法定资本与盈余合计 = 11,798 + 6,266 = $18,064；法定净收入合计 = 2,430 + 1,047 = $3,477 → 比率 = 18,064 ÷ 3,477 ≈ 5.20\n\n结论：2010年法定资本与盈余对法定净收入的比率约为 **5.20**（百慕大子公司约4.86，美国子公司约5.98）。",
+      "correctness": 0.0,
+      "program": "divide(11798, 2430)"
+    },
+    {
+      "id": "PM/2015/page_85.pdf-1",
+      "question": "what is the percentage change in total debt from 2014 to 2015?",
+      "gold": "-0.0339",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "总债务从2014年的295亿美元降至2015年的285亿美元，变化为：\n\n(28.5 − 29.5) ÷ 29.5 = −1.0 ÷ 29.5 ≈ −3.4%\n\n即下降约3.4%。",
+      "correctness": 1.0,
+      "program": "subtract(28.5, 29.5), divide(#0, 29.5)"
+    },
+    {
+      "id": "ETFC/2014/page_26.pdf-2",
+      "question": "what was the total return percentage for e*trade financial corporation for the five years ended 12/14?",
+      "gold": "0.3781",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "E*Trade Financial Corporation 五年累计总回报率为 **37.81%**。\n\n计算：起始值 100.00（12/09），期末值 137.81（12/14），累计回报 = (137.81 − 100.00) / 100.00 = 37.81%。",
+      "correctness": 1.0,
+      "program": "subtract(137.81, const_100), divide(#0, const_100)"
+    },
+    {
+      "id": "ZBH/2003/page_40.pdf-1",
+      "question": "what was the difference in operating profit for the americas as a percentage of net sales between 2001 and 2003?",
+      "gold": "3.8",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**结论：3.8 个百分点。**\n\n依据证据中的表格（operating profit as a percent of net sales，美洲）：\n\n- 2003 年：51.2%\n- 2001 年：47.4%\n\n关键算式：51.2% − 47.4% = **3.8 个百分点**\n\n即美洲营业利润占净销售额的比例从 2001 年的 47.4% 上升至 2003 年的 51.2%，差异为 3.8 个百分点。",
+      "correctness": 1.0,
+      "program": "subtract(51.2, 47.4)"
+    },
+    {
+      "id": "AAPL/2014/page_38.pdf-3",
+      "question": "what was the change in amount of long term debt between 2014 and 2012?",
+      "gold": "28987",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": true,
+      "predicted_answer": "2014年长期债务为 $28,987 million，2012年为 $0，因此变化为增加 $28,987 million（$28,987 − $0 = $28,987 million）。",
+      "correctness": 1.0,
+      "program": "subtract(28987, 0)"
+    },
+    {
+      "id": "ETR/2003/page_84.pdf-2",
+      "question": "what amount of long-term debt due in the next 36 months as of december 31 , 2003 , in millions?",
+      "gold": "1041.53",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "截至2003年12月31日，未来36个月（即2004年、2005年、2006年）到期的长期债务为：\n\n$503,215千 + $462,420千 + $75,896千 = $1,041,531千 ≈ **1,041.5百万美元**（约10.42亿美元）。\n\n（数据来源：证据中列示的2004–2006年年度长期债务到期额，不含租赁义务。）",
+      "correctness": 1.0,
+      "program": "add(503215, 462420), add(#0, 75896), divide(#1, const_1000)"
+    },
+    {
+      "id": "LMT/2012/page_47.pdf-3",
+      "question": "what is the growth rate in operating profit for space systems in 2011?",
+      "gold": "0.03204",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "Space Systems 2011年营业利润为 $1,063 million，2010年为 $1,030 million。\n\n增长率 = (1,063 − 1,030) / 1,030 ≈ 3.2%\n\n结论：2011年 Space Systems 营业利润同比增长约 3.2%（增加 $33 million）。",
+      "correctness": 1.0,
+      "program": "subtract(1063, 1030), divide(#0, 1030)"
+    },
+    {
+      "id": "MAS/2018/page_35.pdf-3",
+      "question": "what was the percentage growth in the operating profit as reported from 2017 to 2018",
+      "gold": "0.01424",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**2017年至2018年报告营业利润增长率为 1.42%。**\n\n计算：报告营业利润 2018 年为 $1,211 million，2017 年为 $1,194 million。\n\n- 增长额 = 1,211 − 1,194 = $17 million\n- 增长率 = 17 ÷ 1,194 × 100% ≈ 1.42%",
+      "correctness": 1.0,
+      "program": "subtract(1211, 1194), divide(#0, 1194)"
+    },
+    {
+      "id": "SYY/2019/page_9.pdf-2",
+      "question": "what was the change in the percentage of sales to restaurants from 2018 to 2019?",
+      "gold": "0",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": true,
+      "predicted_answer": "2018年为62%，2019年为62%，变化为0个百分点（62% − 62% = 0个百分点），即占比没有变化。",
+      "correctness": 1.0,
+      "program": "subtract(62%, 62%)"
+    },
+    {
+      "id": "ETR/2002/page_86.pdf-3",
+      "question": "what are the annual other sinking fund requirements as a percentage of annual long-term debt maturities ( excluding leas",
+      "gold": "0.06354",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "**结论：**\n\n- 其他偿债基金年度要求（other sinking fund requirements）约为 **$30.2 million/年**。\n- 2007年长期债务到期额（不含租赁义务）为 **$475,288 thousand（即 $475.288 million）**。\n- 占比 = 30.2 ÷ 475.288 ≈ **6.35%**。\n\n**说明：** 证据中“annual cash sinking fund requirements for debt outstanding”仅给出2003–2007年逐年金额表（2007年为 $475,288 thousand），未单独列示2007年“cash sinking fund requirements”的独立数值；上述计算以2007年该表金额作为分母。若问题要求的是其他偿债基金要求相对于2007年现金偿债基金要求的比例，则证据不足，无法回答。",
+      "correctness": 1.0,
+      "program": "multiply(30.2, const_1000), divide(#0, 475288)"
+    },
+    {
+      "id": "ZBH/2003/page_58.pdf-1",
+      "question": "what percent increase did inventories receive between 2002 and 2003?",
+      "gold": "1.04852",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "根据证据中的存货数据（单位：百万美元）：\n\n- 2003年存货净额：$527.7 million\n- 2002年存货净额：$257.6 million\n\n增幅计算：\n(527.7 − 257.6) ÷ 257.6 = 270.1 ÷ 257.6 ≈ 104.9%\n\n**结论：2002年至2003年存货增长约104.9%（约105%）。**",
+      "correctness": 1.0,
+      "program": "divide(527.7, 257.6), subtract(#0, const_1)"
+    },
+    {
+      "id": "AMT/2010/page_34.pdf-2",
+      "question": "on february 112011 what was the market capitalization",
+      "gold": "2.25566e+10",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2011年2月11日市值约为225.6亿美元。\n\n计算：56.73美元/股 × 397,612,895股 ≈ 22,556,579,533美元（约225.6亿美元）。",
+      "correctness": 1.0,
+      "program": "multiply(397612895, 56.73)"
+    },
+    {
+      "id": "PM/2014/page_67.pdf-2",
+      "question": "what was the total of euro notes issued in 2014 , in millions of dollars approximately?",
+      "gold": "3098",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2014年发行的欧元票据（euro notes）共三笔，按美元等值合计约 **3,098 million 美元**：\n\n- €750 million ≈ $1,029 million（2014年3月）\n- €1,000 million ≈ $1,372 million（2014年3月）\n- €500 million ≈ $697 million（2014年5月）\n\n算式：1,029 + 1,372 + 697 = 3,098（百万美元）\n\n（按面值计：€750 + €1,000 + €500 = €2,250 million）",
+      "correctness": 1.0,
+      "program": "add(1029, 1372), add(#0, 697)"
+    },
+    {
+      "id": "ETR/2002/page_24.pdf-1",
+      "question": "what was the percent of the increase in non-utility nuclear earnings in 2002",
+      "gold": "0.57031",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2002年非公用事业核电收益从2001年的1.28亿美元增至2.01亿美元，增幅为：\n\n(201 − 128) ÷ 128 = 73 ÷ 128 ≈ 57.0%\n\n即约57.0%。",
+      "correctness": 1.0,
+      "program": "subtract(201, 128), divide(#0, 128)"
+    },
+    {
+      "id": "PM/2015/page_127.pdf-4",
+      "question": "what was the average currency translation adjustments from 2013 to 2015 in millions?",
+      "gold": "-4088.33",
+      "evidence_ok": true,
+      "direct_answer_in_evidence": false,
+      "predicted_answer": "2013–2015年货币折算调整（currency translation adjustments）分别为 -2,207百万、-3,929百万、-6,129百万。\n\n平均值 = (-2,207 - 3,929 - 6,129) / 3 = -12,265 / 3 ≈ **-4,088.33百万**（约 -4,088百万美元）。",
+      "correctness": 1.0,
+      "program": "table_average(currency translation adjustments, none)"
+    }
+  ]
+}
